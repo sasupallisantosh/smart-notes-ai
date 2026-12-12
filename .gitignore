@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node
+node_modules/
+dist/
+
+# Secrets & env
+.env
+.env.local
+appsettings.Development.json
+secrets.json
+
+# OS/editor
+.DS_Store
+.vscode/
+Thumbs.db

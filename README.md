@@ -1,2 +1,60 @@
-# smart-notes-ai
-Full-stack AI-powered notes app: .NET 9 Web API + React + OpenAI integration (portfolio project)
+# Smart Notes AI
+
+A full-stack AI-powered notes app: create notes, and AI automatically summarizes and tags them. Ask questions about your notes in natural language.
+
+**Portfolio project — built to demonstrate .NET + React + LLM API integration.**
+
+## Tech Stack
+
+| Layer | Tech |
+|---|---|
+| Backend | .NET 9 Web API, EF Core, SQL Server |
+| Frontend | React (Vite), React Router |
+| AI | OpenAI API (abstracted behind `IAiService`) |
+| Auth | JWT (planned) |
+
+## Project Structure
+
+```
+SmartNotes.Api/     # .NET Web API backend
+smart-notes-ui/     # React frontend (Vite)
+```
+
+## Prerequisites
+
+- [.NET 9 SDK](https://dotnet.microsoft.com/download)
+- [Node.js LTS](https://nodejs.org)
+- An OpenAI API key — **never commit it** (use user-secrets or env variables)
+
+## Running locally
+
+### Backend
+```bash
+cd SmartNotes.Api
+dotnet user-secrets set "OpenAI:ApiKey" "your-key-here"
+dotnet run
+```
+API runs at `https://localhost:7xxx` (check console output). Swagger UI at `/swagger`.
+
+### Frontend
+```bash
+cd smart-notes-ui
+npm install
+npm run dev
+```
+UI runs at `http://localhost:5173`.
+
+## Roadmap
+
+- [x] Project scaffold
+- [ ] Notes CRUD API (EF Core + SQL Server)
+- [ ] AI auto-summarize on save
+- [ ] AI auto-tagging
+- [ ] "Ask AI" Q&A per note
+- [ ] JWT authentication
+- [ ] React UI: notes list, editor, ask-AI panel
+- [ ] Deploy: Azure App Service + Vercel
+
+## Design notes
+
+The AI provider is abstracted behind an `IAiService` interface — OpenAI today, but Azure OpenAI or Claude can be swapped in without touching the rest of the codebase.
