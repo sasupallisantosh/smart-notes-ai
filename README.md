@@ -61,6 +61,12 @@ UI runs at `http://localhost:5173`.
 
 Database: SQLite (`notes.db` auto-created on first run — zero setup).
 
+## Documents feature
+
+Upload PDF, DOCX, XLSX or CSV files (up to 10 MB): the backend extracts the text (PdfPig / OpenXML / ClosedXML), AI summarizes it, and you can ask questions about the document content (`POST /api/documents/{id}/ask`).
+
+Known limit: very large documents are truncated for the AI prompt — chunked retrieval (RAG) is the natural follow-up upgrade and a great interview topic.
+
 ## Roadmap
 
 - [x] Project scaffold
@@ -70,6 +76,7 @@ Database: SQLite (`notes.db` auto-created on first run — zero setup).
 - [x] "Ask AI" Q&A per note
 - [ ] JWT authentication
 - [ ] React UI: notes list, editor, ask-AI panel
+- [x] Document upload + AI Q&A (PDF/DOCX/XLSX/CSV)
 - [ ] Deploy: Azure App Service + Vercel
 
 ## Design notes
