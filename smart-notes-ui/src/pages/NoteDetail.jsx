@@ -55,7 +55,16 @@ function NoteDetail() {
     }
   }
 
-  if (error) return <p className="status-text error">Failed to load: {error}</p>
+  if (error) {
+    // A direct URL to a deleted/unknown note lands here — keep it friendly,
+    // not raw API error text.
+    return (
+      <div className="status-text">
+        <p>This note doesn't exist (it may have been deleted).</p>
+        <Link to="/" className="btn btn-primary">Back to notes</Link>
+      </div>
+    )
+  }
   if (!note) return <p className="status-text">Loading…</p>
 
   return (
