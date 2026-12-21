@@ -26,6 +26,10 @@ smart-notes-ui/     # React frontend (Vite)
 - [Node.js LTS](https://nodejs.org)
 - An OpenAI API key — **never commit it** (use user-secrets or env variables)
 
+## Opening in Visual Studio
+
+Open `SmartNotes.sln` — it contains the API project. Run it with F5 and the backend starts with Swagger. The React frontend is not a .NET project; open the `smart-notes-ui` folder in VS Code alongside (or use Visual Studio's "Open Folder" for it).
+
 ## Running locally
 
 ### Backend
