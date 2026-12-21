@@ -8,7 +8,7 @@ A full-stack AI-powered notes app: create notes, and AI automatically summarizes
 
 | Layer | Tech |
 |---|---|
-| Backend | .NET 9 Web API, EF Core, SQL Server |
+| Backend | .NET 9 Web API, EF Core, SQLite |
 | Frontend | React (Vite), React Router |
 | AI | OpenAI API (abstracted behind `IAiService`) |
 | Auth | JWT (planned) |
@@ -44,13 +44,26 @@ npm run dev
 ```
 UI runs at `http://localhost:5173`.
 
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/notes` | List all notes |
+| GET | `/api/notes/{id}` | Get one note |
+| POST | `/api/notes` | Create note (AI auto-summarizes + tags) |
+| PUT | `/api/notes/{id}` | Update note (re-runs AI if content changed) |
+| DELETE | `/api/notes/{id}` | Delete note |
+| POST | `/api/notes/{id}/ask` | Ask AI a question about the note |
+
+Database: SQLite (`notes.db` auto-created on first run — zero setup).
+
 ## Roadmap
 
 - [x] Project scaffold
-- [ ] Notes CRUD API (EF Core + SQL Server)
-- [ ] AI auto-summarize on save
-- [ ] AI auto-tagging
-- [ ] "Ask AI" Q&A per note
+- [x] Notes CRUD API (EF Core + SQLite)
+- [x] AI auto-summarize on save
+- [x] AI auto-tagging
+- [x] "Ask AI" Q&A per note
 - [ ] JWT authentication
 - [ ] React UI: notes list, editor, ask-AI panel
 - [ ] Deploy: Azure App Service + Vercel
