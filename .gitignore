@@ -18,3 +18,5 @@ secrets.json
 .DS_Store
 .vscode/
 Thumbs.db
+notes.db
+notes.db-*
