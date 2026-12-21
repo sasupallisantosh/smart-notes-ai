@@ -13,7 +13,10 @@ public class Note
 
 public class NoteCreateUpdate
 {
+    [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = false)]
     public string Title { get; set; } = string.Empty;
+
+    [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = false)]
     public string Content { get; set; } = string.Empty;
 }
 
